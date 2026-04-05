@@ -1,0 +1,15 @@
+# Lab 7: Q-Learning with Linear Value Function Approximation
+# Summary of Implementation
+
+In this lab, I successfully implemented a Q-Learning agent using Linear Value Function Approximation to solve the CartPole environment[cite: 4, 88]. Because CartPole has a continuous state space, a traditional tabular Q-learning approach is not appropriate[cite: 40, 42]. Instead, a function must be used to represent the value[cite: 43]. 
+
+Here is a breakdown of the three main components I implemented:
+
+1. The Estimator (Linear Function Approximator)
+Instead of storing state-action values in a table, I built a PyTorch neural network to represent the Q-function[cite: 46]. I used an `nn.Sequential` container consisting of an input linear layer, a parameterized activation function (cosine, sigmoid, or tanh), and an output linear layer. This acts as a feature extractor that maps the CartPole's continuous state features to predicted Q-values for the "left" and "right" actions[cite: 54].
+
+2. Epsilon-Greedy Policy
+To balance exploration and exploitation, I implemented an epsilon-greedy action selection mechanism. With a probability of epsilon ($\epsilon$), the agent picks a random action to explore the environment[cite: 84]. With a probability of 1-$\epsilon$, the agent acts greedily by selecting the action that has the maximum predicted Q-value from the neural network[cite: 85].
+
+3. Q-Learning TD Update
+I implemented the off-policy Temporal Difference (TD) update loop. At each step, the agent calculates a "TD target". If the episode is over, the target is simply the reward[cite: 59]. If the episode continues, the target is the reward plus the discounted maximum predicted Q-value of the next state[cite: 60]. I then calculated the Mean Squared Error (MSE) loss between the estimator's original prediction and this new TD target, and used the `model.update()` method to perform Stochastic Gradient Descent and adjust the network's weights[cite: 60].
